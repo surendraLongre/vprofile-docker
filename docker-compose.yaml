@@ -1,0 +1,46 @@
+version: "3"
+services:
+  vprodb:
+    image: vprofilemkinko/mysql
+    container_name: vprodb
+    ports:
+      - 3306:3306
+    volumes:
+      - db_vol:/var/lib/mysql 
+  
+  vprocache01:
+     image: memcached
+     container_name: vprocache01
+     ports:
+       - 11211:11211
+
+  vpromq01:
+    image: rabbitmq
+    container_name: vpromq01
+    ports:
+      - 15672:15672
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+
+  vproapp:
+    image: vprofilemkinko/tomcat
+    container_name: vproapp
+    ports:
+      - 8080:8080
+    volumes:
+      - tomcat_vol:/usr/local/tomcat/webapps
+
+  nginx:
+    image: nginx
+    container_name: nginx
+    ports:
+      - 80:80
+
+volumes:
+  db_vol:
+    name: db_vol
+
+  tomcat_vol:
+    name: tomcat_vol
+
